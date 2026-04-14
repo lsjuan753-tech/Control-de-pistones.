@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Control Pistones ESP32</title>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+
+<body style="text-align:center; font-family: Arial;">
+
+    <h2>Control de Pistón ESP32</h2>
+
+    <button onclick="encender()" style="padding:20px; font-size:20px; background-color:green; color:white;">
+        ENCENDER
+    </button>
+
+    <br><br>
+
+    <button onclick="apagar()" style="padding:20px; font-size:20px; background-color:red; color:white;">
+        APAGAR
+    </button>
+
+    <h3 id="estado">Estado: Desconectado</h3>
+
+    <script>
+        const client = mqtt.connect('wss://broker.hivemq.com:8884/mqtt');
+
+        client.on('connect', function () {
+            document.getElementById("estado").innerHTML = "Estado: Conectado";
+            client.subscribe("piston/estado");
+        });
+
+        client.on('message', function (topic, message) {
+            document.getElementById("estado").innerHTML = "Estado: " + message.toString();
+        });
+
+        function encender() {
+            client.publish("piston/control", "ON");
+        }
+
+        function apagar() {
+            client.publish("piston/control", "OFF");
+        }
+    </script>
+
+</body>
+</html>
