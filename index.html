@@ -23,7 +23,17 @@
     <h3 id="estado">Estado: Desconectado</h3>
 
     <script>
-        const client = mqtt.connect('wss://broker.hivemq.com:8884/mqtt');
+        // CONFIGURACIÓN MQTT
+        const options = {
+            connectTimeout: 4000,
+            clientId: 'web_' + Math.random().toString(16).substr(2, 8),
+            username: 'juan3s',
+            password: 'Ju123456',
+            clean: true,
+        };
+
+        // CONEXIÓN (IMPORTANTE usar wss://)
+        const client = mqtt.connect('wss://1f4a7414dd2f40659a3ad38be04faab9.s1.eu.hivemq.cloud:8884/mqtt', options);
 
         client.on('connect', function () {
             document.getElementById("estado").innerHTML = "Estado: Conectado";
